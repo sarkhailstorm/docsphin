@@ -3,42 +3,82 @@
   "redirects": [
     {
       "source": "/support",
-      "destination": "/donate",
+      "destination": "/donate/",
+      "permanent": true
+    },
+    {
+      "source": "/support/",
+      "destination": "/donate/",
       "permanent": true
     },
     {
       "source": "/tools/csv-cleaner",
-      "destination": "/tools/spreadsheet-tools",
+      "destination": "/tools/spreadsheet-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/csv-cleaner/",
+      "destination": "/tools/spreadsheet-tools/",
       "permanent": true
     },
     {
       "source": "/tools/image-compressor",
-      "destination": "/tools/image-tools",
+      "destination": "/tools/image-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/image-compressor/",
+      "destination": "/tools/image-tools/",
       "permanent": true
     },
     {
       "source": "/tools/background-remover",
-      "destination": "/tools/image-tools",
+      "destination": "/tools/image-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/background-remover/",
+      "destination": "/tools/image-tools/",
       "permanent": true
     },
     {
       "source": "/tools/passport-photo",
-      "destination": "/tools/image-tools",
+      "destination": "/tools/image-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/passport-photo/",
+      "destination": "/tools/image-tools/",
       "permanent": true
     },
     {
       "source": "/tools/json-csv-yaml-converter",
-      "destination": "/tools/developer-tools",
+      "destination": "/tools/developer-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/json-csv-yaml-converter/",
+      "destination": "/tools/developer-tools/",
       "permanent": true
     },
     {
       "source": "/tools/markdown-converter",
-      "destination": "/tools/developer-tools",
+      "destination": "/tools/developer-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/markdown-converter/",
+      "destination": "/tools/developer-tools/",
       "permanent": true
     },
     {
       "source": "/tools/text-utilities",
-      "destination": "/tools/developer-tools",
+      "destination": "/tools/developer-tools/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/text-utilities/",
+      "destination": "/tools/developer-tools/",
       "permanent": true
     }
   ],
