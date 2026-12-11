@@ -34,6 +34,8 @@ export interface SheetGrid {
 export interface Workbook {
   filename: string;
   sheets: SheetGrid[];
+  /** How a text file was decoded, or null for a binary workbook. */
+  encoding: { name: string; guessed: boolean } | null;
 }
 
 export type TextSize = 'small' | 'normal' | 'large';

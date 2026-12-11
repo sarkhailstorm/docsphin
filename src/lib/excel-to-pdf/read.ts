@@ -1,5 +1,6 @@
 import type { CellObject, WorkSheet } from 'xlsx';
 import { extension } from '@/lib/format';
+import { decodeText, isTextFormat } from './encoding';
 import type { Align, GridCell, SheetGrid, Workbook } from './types';
 
 export const MAX_BYTES = 60 * 1024 * 1024;
@@ -125,11 +126,13 @@ export async function readWorkbook(file: File): Promise<Workbook> {
 
   const XLSX = await import('xlsx');
   const bytes = new Uint8Array(await file.arrayBuffer());
+  // SheetJS reads a byte array as Windows-1252, so a UTF-8 .csv needs decoding first
+  const text = isTextFormat(extension(file.name)) ? decodeText(bytes) : null;
 
   let book;
   try {
-    book = XLSX.read(bytes, {
-      type: 'array',
+    book = XLSX.read(text ? text.text : bytes, {
+      type: text ? 'string' : 'array',
       cellNF: true,
       cellText: true,
       cellStyles: true,
@@ -210,7 +213,11 @@ export async function readWorkbook(file: File): Promise<Workbook> {
     throw new SpreadsheetError('Every sheet in that workbook is empty.');
   }
 
-  return { filename: file.name, sheets };
+  return {
+    filename: file.name,
+    sheets,
+    encoding: text ? { name: text.encoding, guessed: text.guessed } : null,
+  };
 }
 
 export function looksLikeSpreadsheet(file: File): boolean {

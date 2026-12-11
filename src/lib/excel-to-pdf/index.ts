@@ -181,6 +181,14 @@ function notesFor(input: {
 }): string[] {
   const notes: string[] = [];
 
+  // A guessed encoding is the one thing most likely to be silently wrong
+  const encoding = input.workbook.encoding;
+  if (encoding && encoding.guessed && encoding.name !== 'utf-8') {
+    notes.push(
+      `This file carries no mark saying how its text is stored, so it was read as Western European (${encoding.name}). If any accented letters look wrong, re-save it from your spreadsheet program as CSV UTF-8.`,
+    );
+  }
+
   notes.push(
     'Cell colours, fonts and borders are not carried over. The text, the column widths and the merged cells are.',
   );
