@@ -58,7 +58,7 @@ export const supportProviders: readonly string[] = support.routes.map((r) => r.p
 
 export const business = {
   legalName: '',
-  email: '',
+  email: 'hello@fernpal.com',
   phone: '',
   hours: '',
   address: {
