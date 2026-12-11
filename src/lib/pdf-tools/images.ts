@@ -258,30 +258,61 @@ export async function readImage(file: File): Promise<LoadedImage> {
   };
 }
 
+/** Entropy-coded data carries no length, so walk it to the marker that ends it. */
+function scanEnd(view: DataView, limit: number, from: number): number {
+  let pos = from;
+  while (pos + 1 < limit) {
+    if (view.getUint8(pos) !== 0xff) {
+      pos++;
+      continue;
+    }
+    const next = view.getUint8(pos + 1);
+    // 0xFF00 is a stuffed byte and 0xFFD0-D7 restart the scan: both belong to it
+    if (next === 0x00 || (next >= 0xd0 && next <= 0xd7)) {
+      pos += 2;
+      continue;
+    }
+    if (next === 0xff) {
+      pos++;
+      continue;
+    }
+    return pos;
+  }
+  return limit;
+}
+
 /** Strips EXIF/XMP so GPS and camera details don't ride along into the PDF. */
 function stripJpegMetadata(bytes: Uint8Array): Uint8Array {
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const keep: { start: number; end: number }[] = [{ start: 0, end: 2 }];
   let pos = 2;
 
-  while (pos + 4 <= view.byteLength) {
+  while (pos + 2 <= view.byteLength) {
     if (view.getUint8(pos) !== 0xff) {
       pos++;
       continue;
     }
     const marker = view.getUint8(pos + 1);
+    // Whatever follows the end marker is a second image or a trailer, with EXIF of its own
+    if (marker === 0xd9) {
+      keep.push({ start: pos, end: pos + 2 });
+      break;
+    }
     if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
       keep.push({ start: pos, end: pos + 2 });
       pos += 2;
       continue;
     }
-    if (marker === 0xda) {
-      keep.push({ start: pos, end: bytes.length });
-      break;
-    }
+    if (pos + 4 > view.byteLength) break;
     const length = view.getUint16(pos + 2, false);
     if (length < 2 || pos + 2 + length > bytes.length) break;
     const end = pos + 2 + length;
+    if (marker === 0xda) {
+      const stop = scanEnd(view, bytes.length, end);
+      keep.push({ start: pos, end: stop });
+      pos = stop;
+      continue;
+    }
     const metadata = (marker >= 0xe1 && marker <= 0xef) || marker === 0xfe;
     if (!metadata) keep.push({ start: pos, end });
     pos = end;
