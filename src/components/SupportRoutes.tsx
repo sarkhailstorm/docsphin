@@ -16,6 +16,9 @@ export function SupportRoutes({ className }: { className?: string }) {
           <span className="text-sm font-semibold text-ink">{route.title}</span>
           <span className="mt-1 text-[13px] leading-relaxed text-muted">
             For {route.who}, on a page run by {route.provider}.
+            {route.shownAs
+              ? ` That page still carries this project’s old name, ${route.shownAs}.`
+              : ''}
           </span>
         </a>
       ))}

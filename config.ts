@@ -24,6 +24,8 @@ export type SupportRoute = {
   provider: string;
   providerUrl: string;
   privacyUrl: string;
+  // Set when the payment page shows a different name, so a donor is not caught out
+  shownAs?: string;
 };
 
 // PayPal first: its merchant terms ask for placement at least equal to any other method
@@ -48,6 +50,7 @@ export const support = {
       provider: 'Razorpay',
       providerUrl: 'https://razorpay.com',
       privacyUrl: 'https://razorpay.com/privacy',
+      shownAs: 'FreeSecureKit',
     },
   ] as readonly SupportRoute[],
 } as const;
