@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -9,6 +10,10 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { site, tools } from '@/config';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 const icons: Record<string, LucideIcon> = { FileStack };
 

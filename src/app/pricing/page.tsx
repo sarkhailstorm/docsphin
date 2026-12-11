@@ -3,16 +3,17 @@ import Link from 'next/link';
 import { LegalPage } from '@/components/LegalPage';
 import { SupportRoutes } from '@/components/SupportRoutes';
 import { support, donationsConfigured, tools } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Pricing',
-  description:
-    'Every tool here is free. Contributions are voluntary, in US dollars or rupees, and buy nothing.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Pricing',
+  'Every tool here is free. Contributions are voluntary, in US dollars or rupees, and buy nothing.',
+  '/pricing/',
+);
 
 export default function PricingPage() {
   return (
-    <LegalPage id="pricing" updated="5 October 2026">
+    <LegalPage id="pricing" updated="11 December 2026">
       <h2>Everything is free</h2>
       <p>
         Every tool on Docsphin costs nothing to use. There is no paid tier, no free trial that runs

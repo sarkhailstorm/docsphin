@@ -8,15 +8,17 @@ import {
   support,
   traderName,
 } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Terms',
-  description: 'The terms you agree to when you use Docsphin, a set of free browser-based file tools.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Terms',
+  'The terms you agree to when you use Docsphin, a set of free browser-based file tools.',
+  '/terms/',
+);
 
 export default function Page() {
   return (
-    <LegalPage id="terms" updated="27 October 2026">
+    <LegalPage id="terms" updated="11 December 2026">
       <h2>Who runs this site</h2>
       <p>
         Docsphin is run by {traderName()}, an individual, from{' '}

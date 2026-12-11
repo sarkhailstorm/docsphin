@@ -3,12 +3,13 @@ import Link from 'next/link';
 import { ArrowLeft, Heart } from 'lucide-react';
 import { donationsConfigured } from '@/config';
 import { SupportRoutes } from '@/components/SupportRoutes';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Donate',
-  description:
-    'Every tool here is free and stays free. If one saved you some time, there are two ways to make a voluntary contribution.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Donate',
+  'Every tool here is free and stays free. If one saved you some time, there are two ways to make a voluntary contribution.',
+  '/donate/',
+);
 
 export default function DonatePage() {
   return (

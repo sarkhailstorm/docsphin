@@ -10,18 +10,19 @@ import {
   donationsConfigured,
   tools,
 } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'About',
-  description:
-    'Docsphin is an open-source set of free file tools that run entirely in your browser, built by one developer.',
-};
+export const metadata: Metadata = pageMetadata(
+  'About',
+  'Docsphin is an open-source set of free file tools that run entirely in your browser, built by one developer.',
+  '/about/',
+);
 
 export default function AboutPage() {
   const [world, india] = support.routes;
 
   return (
-    <LegalPage id="about" updated="27 October 2026">
+    <LegalPage id="about" updated="11 December 2026">
       <h2>What Docsphin is</h2>
       <p>
         Docsphin is software: a web application that gives you free tools for everyday document

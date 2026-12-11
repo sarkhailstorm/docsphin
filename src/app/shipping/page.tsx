@@ -1,16 +1,17 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 import { business, contactEmailConfigured, site } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Delivery',
-  description:
-    'Docsphin is software that runs in your browser. Nothing is posted, no address is collected, and every tool is available immediately.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Delivery',
+  'Docsphin is software that runs in your browser. Nothing is posted, no address is collected, and every tool is available immediately.',
+  '/shipping/',
+);
 
 export default function Page() {
   return (
-    <LegalPage id="shipping" updated="5 October 2026">
+    <LegalPage id="shipping" updated="11 December 2026">
       <h2>Nothing is posted to you</h2>
       <p>
         Docsphin is software that runs inside your web browser. There is no physical product, no

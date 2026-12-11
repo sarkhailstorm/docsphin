@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 import { business, contactEmailConfigured, site, supportProviders } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Refunds',
-  description:
-    'Nothing is sold on Docsphin. If you contributed and want the money back, here is the window, the process and the timeline.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Refunds',
+  'Nothing is sold on Docsphin. If you contributed and want the money back, here is the window, the process and the timeline.',
+  '/refunds/',
+);
 
 export default function Page() {
   const providers = supportProviders.join(' or ');
 
   return (
-    <LegalPage id="refunds" updated="5 October 2026">
+    <LegalPage id="refunds" updated="11 December 2026">
       <h2>There is nothing to cancel</h2>
       <p>
         The tools are free. There is no product, no subscription, no order and no account, so there

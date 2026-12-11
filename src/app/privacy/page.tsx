@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/LegalPage';
 import { business, contactEmailConfigured, donationsConfigured, site, support } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Privacy',
-  description:
-    'What happens to your files, what Docsphin stores in your browser, and what our host can see.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Privacy',
+  'What happens to your files, what Docsphin stores in your browser, and what our host can see.',
+  '/privacy/',
+);
 
 export default function Page() {
   const [world, india] = support.routes;
 
   return (
-    <LegalPage id="privacy" updated="27 October 2026">
+    <LegalPage id="privacy" updated="11 December 2026">
       <h2>The short version</h2>
       <ul>
         <li>Your files are processed inside your browser. They are never uploaded to us.</li>
@@ -44,9 +45,10 @@ export default function Page() {
         chooses, and nothing here overwrites or securely erases anything.
       </p>
       <p>
-        One thing does change in your files. The Image Compressor re-encodes each photo, and the
-        copy it gives you has no EXIF data &mdash; so the camera details, and the GPS location if
-        your photo carried one, are not in the compressed version.
+        Your own files are never altered. One thing is deliberately left out of what the tools
+        make: when the Images to PDF tab puts your photos into a PDF, the camera details &mdash;
+        and the GPS location, if a photo carried one &mdash; are not written into it. Only the
+        picture itself goes in.
       </p>
       <p>
         Anything you save is written to your own disk by your browser, exactly as with any other

@@ -11,11 +11,13 @@ import {
   contactEmailConfigured,
   contactPhoneConfigured,
 } from '@/config';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'How to reach the developer of Docsphin, and which route suits which question.',
-};
+export const metadata: Metadata = pageMetadata(
+  'Contact',
+  'How to reach the developer of Docsphin, and which route suits which question.',
+  '/contact/',
+);
 
 const hoursConfigured: boolean = (business.hours as string).length > 0;
 
@@ -29,7 +31,7 @@ const addressLines: readonly string[] = [
 
 export default function ContactPage() {
   return (
-    <LegalPage id="contact" updated="16 September 2026">
+    <LegalPage id="contact" updated="11 December 2026">
       <h2>Who you are contacting</h2>
       <p>
         Docsphin is built and maintained by {author.name}, an independent software developer. It
