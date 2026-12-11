@@ -31,9 +31,7 @@ export default function Page() {
       <h2>What Docsphin is</h2>
       <p>
         Docsphin is a set of free tools for everyday document jobs: PDFs, Word files and
-        spreadsheets. Image Tools and Developer Tools &mdash; the earlier tools for photos, data
-        formats, Markdown and text &mdash; are no longer listed but still work at their old
-        addresses, and these terms cover them too. The tools run inside your own web browser on
+        spreadsheets. The tools run inside your own web browser on
         your own device. There is no server that processes your files, because the site is a set
         of static files with no application code running behind it.
       </p>
@@ -90,12 +88,11 @@ export default function Page() {
 
       <h2>No account, so nothing to terminate</h2>
       <p>
-        There is no account to create, suspend or close, and we hold no file of yours. A few small
-        things do live in your own browser: your light or dark choice, your Markdown export theme,
-        a flag so a support message appears only once, and your Markdown draft, which stays in that
-        browser until you clear it. You remove all of them by clearing this
-        site&rsquo;s data in your browser; the Markdown draft is also removed by the Clear button in
-        that tool. The <a href="/privacy">Privacy page</a> names every one of them.
+        There is no account to create, suspend or close, and we hold no file of yours. Two small
+        things do live in your own browser: your light or dark choice, and a flag so a support
+        message appears only once. You remove both by clearing this site&rsquo;s data in your
+        browser. The <a href="/privacy">Privacy page</a> names them, and the two cached copies
+        of the site&rsquo;s own files as well.
       </p>
       <p>
         We can stop publishing the site, or change or remove a tool, at any time. If we do, the code

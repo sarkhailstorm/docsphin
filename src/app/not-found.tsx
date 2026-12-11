@@ -1,14 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Code2,
-  FileStack,
-  Home,
-  ImageDown,
-  Table2,
-  type LucideIcon,
-} from 'lucide-react';
+import { ArrowRight, FileStack, Home, type LucideIcon } from 'lucide-react';
 import { tools } from '@/config';
 
 export const metadata: Metadata = {
@@ -16,12 +8,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
-const icons: Record<string, LucideIcon> = {
-  Table2,
-  ImageDown,
-  FileStack,
-  Code2,
-};
+const icons: Record<string, LucideIcon> = { FileStack };
 
 
 export default function NotFound() {
@@ -52,7 +39,7 @@ export default function NotFound() {
         <h2 className="text-sm font-semibold tracking-tight text-ink">Or jump straight to a tool</h2>
         <ul className="mt-4 grid gap-2 sm:grid-cols-2">
           {tools.map((tool) => {
-            const Icon = icons[tool.icon] ?? Table2;
+            const Icon = icons[tool.icon] ?? FileStack;
             return (
               <li key={tool.id}>
                 <Link

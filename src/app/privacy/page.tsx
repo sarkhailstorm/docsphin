@@ -19,26 +19,20 @@ export default function Page() {
         <li>There is no account, no sign-up and no contact form.</li>
         <li>We run no analytics and set no cookies.</li>
         <li>
-          Six things are saved in your own browser. They are named below. One is the text you
-          type into the Markdown Converter. Two are copies of this site&rsquo;s own files: about
-          7 MB so it opens with no internet connection, and up to about 27 MB more if you use
-          every tool.
+          Four things are saved in your own browser. They are named below. Two of them are
+          copies of this site&rsquo;s own files: about 6 MB so it opens with no internet
+          connection, and 1.3 MB more if you put a password on a PDF or take one off.
         </li>
         <li>
           Our host, Vercel, logs every request for the pages themselves &mdash; as every website
           host does.
-        </li>
-        <li>
-          Image Tools and Developer Tools &mdash; the earlier tools for photos, data formats,
-          Markdown and text &mdash; are no longer listed but still work at their old addresses,
-          and this page covers them too.
         </li>
       </ul>
 
       <h2>What happens to your files</h2>
       <p>
         When you drop a file onto a tool, your browser reads it from your disk and hands it to the
-        page. The work &mdash; merging a PDF, cleaning a spreadsheet, locking a file with a password &mdash;
+        page. The work &mdash; merging a PDF, turning it into a Word document, locking a file with a password &mdash;
         happens in that tab, using code that was downloaded to your device. The finished file is
         built in memory and passed to your browser&rsquo;s own download. There is nowhere to send a
         file to, because there is no server: the site is a set of static files.
@@ -61,7 +55,7 @@ export default function Page() {
 
       <h2>What is stored on your device</h2>
       <p>
-        Six things, all kept by your browser for this site alone. None of them is an identifier,
+        Four things, all kept by your browser for this site alone. None of them is an identifier,
         and we cannot read any of them, because nothing is ever sent back to us.
       </p>
       <table>
@@ -81,24 +75,11 @@ export default function Page() {
             <td>Until you clear this site&rsquo;s data</td>
           </tr>
           <tr>
-            <td>Your Markdown draft</td>
-            <td>docsphin:markdown-converter:doc</td>
-            <td>The full text you have typed or pasted into the Markdown Converter</td>
-            <td>Until you clear the editor, or clear this site&rsquo;s data</td>
-          </tr>
-          <tr>
-            <td>Markdown export style</td>
-            <td>docsphin:markdown-converter:theme</td>
-            <td>The name of the style you picked for exports</td>
-            <td>Until you clear this site&rsquo;s data</td>
-          </tr>
-          <tr>
             <td>Downloaded tool files</td>
             <td>docsphin-assets-v1 (Cache Storage)</td>
             <td>
-              The model and engine files used by the Background Remover and Passport Photo, and
-              by the PDF Protect and Unlock tabs, kept so they are not fetched again. About 27 MB
-              if you use all of them.
+              The qpdf engine used by the Protect and Unlock tabs, kept so it is not fetched
+              again. About 330 KB to download, 1.3 MB once stored.
             </td>
             <td>Until you clear this site&rsquo;s data</td>
           </tr>
@@ -106,7 +87,7 @@ export default function Page() {
             <td>A copy of the site</td>
             <td>docsphin-shell-&hellip; (Cache Storage)</td>
             <td>
-              The pages, styling and code of this site, about 7 MB, so it opens with no
+              The pages, styling and code of this site, about 6 MB, so it opens with no
               internet connection. None of your files, and nothing about you.
             </td>
             <td>
@@ -124,7 +105,7 @@ export default function Page() {
       </table>
       <p>
         The last one is only written if a contributions link is switched
-        on{donationsConfigured ? '' : ', which it is not at the moment'}. To remove all six, clear
+        on{donationsConfigured ? '' : ', which it is not at the moment'}. To remove all four, clear
         this site&rsquo;s data in your browser settings.
       </p>
       <p>Both caches hold our code rather than anything of yours.</p>
@@ -135,9 +116,9 @@ export default function Page() {
           The first time you visit, your browser saves a copy of this site so you can use it with
           no internet connection.
         </strong>{' '}
-        Tools you have already used work too. A tool that still has files to download does not,
-        until you open it once with a connection. That copy is the pages, the styling and the code
-        &mdash; about 7 MB. It is the same
+        Every tab works too, except Protect and Unlock, which need qpdf downloaded once &mdash;
+        use either one with a connection and they work offline from then on. That copy is the
+        pages, the styling and the code &mdash; about 6 MB. It is the same
         thing you would have downloaded anyway to see the site; it is simply kept instead of
         being fetched again.
       </p>
@@ -151,24 +132,12 @@ export default function Page() {
       </p>
       <p>
         What it costs you is disk space, and a copy of this site sitting on the machine until you
-        clear it. On a shared or public computer that is worth knowing, the same as the Markdown
-        draft below. When we publish a change, your browser fetches the new version and offers you
+        clear it. On a shared or public computer that is worth knowing. When we publish a change, your browser fetches the new version and offers you
         a Reload; the old copy is then deleted.
       </p>
 
-      <h3>The Markdown draft, in plain terms</h3>
       <p>
-        <strong>
-          Everything you type into the Markdown Converter is saved in your own browser, half a
-          second after you stop typing, so that it is still there when you come back.
-        </strong>{' '}
-        It survives closing the tab, quitting the browser and restarting the computer. Pressing
-        Clear in the editor and confirming removes it straight away. On a shared, work or public
-        computer, the next person who opens this tool in that browser will see what you wrote.
-        Clear the editor before you walk away.
-      </p>
-      <p>
-        Apart from the tool files listed above, no other tool keeps anything between visits. No
+        Apart from the qpdf file listed above, no tab keeps anything between visits. No
         file name, file size or file content is written to storage anywhere, and the site sets no
         cookies and uses no database in your browser.
       </p>
@@ -223,16 +192,10 @@ export default function Page() {
         </li>
       </ul>
       <p>
-        Third-party code does run in your browser &mdash; the PDF, spreadsheet, image and Markdown
+        Third-party code does run in your browser &mdash; the PDF, Word and spreadsheet
         libraries that do the actual work. All of it is bundled into this site and served from here.
         Nothing is fetched from an outside content network while you use a tool, and no web fonts
         are downloaded: the text you are reading is set in your own system&rsquo;s fonts.
-      </p>
-      <p>
-        One caveat about your own documents. If your Markdown contains an image hosted elsewhere, it
-        is blocked while you preview it here. But a web page you export and save has no such
-        protection, so opening that saved file later will fetch the image from wherever you pointed
-        it.
       </p>
 
       <h2>Contributions</h2>

@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     'unlock pdf',
     'add page numbers to pdf',
     'watermark pdf',
-    'csv cleaner',
     'client-side',
     'private',
     'no upload',

@@ -18,27 +18,19 @@ spreadsheet. Nothing is uploaded.
 
 ## What this is
 
-Everyday document tools, in one place, free and without an account:
+Everything is one tool, free and without an account:
 
 | Tool | What it does |
 | --- | --- |
 | [PDF Tools](src/app/tools/pdf-tools/page.tsx) | Merge PDFs and reorder their pages; organise one by rotating, deleting, duplicating and reordering pages or adding blank ones; extract pages as PDFs, or save them as JPG or PNG images; compress, with a quality slider or to fit under a size limit such as 200 KB; add page numbers or a text watermark; add a password (AES-256) or remove a known one (and the printing and copying restrictions) with qpdf; and build a PDF from images. Lay out a .docx as a PDF &mdash; headings, lists, tables, pictures, headers and footers &mdash; or print a workbook to PDF with the column widths, merged cells and repeating header row intact. Also the other way: a PDF into an editable Word document, or the tables in a PDF into an Excel spreadsheet |
-| [Spreadsheet Tools](src/app/tools/spreadsheet-tools/page.tsx) | Detects the text encoding and separator, finds the real header row, removes duplicate and blank rows, strips invisible characters, normalises inconsistent date formats, clusters equivalent spellings for review, reports what cleaning cannot fix, shows every changed cell with per-row rescue, and cleans every sheet of a workbook |
 
-The [Image Tools](src/app/tools/image-tools/page.tsx) and [Developer Tools](src/app/tools/developer-tools/page.tsx) are hidden from the site while Docsphin focuses on documents. Their pages still work at their old links, and the code is unchanged:
-
-| Hidden tool | What it does |
-| --- | --- |
-| [Image Tools](src/app/tools/image-tools/page.tsx) | Passport photos: detects the face and the top of the hair, crops to the exact size and head height a document requires (UK, US, Schengen, India, Australia, Canada and the ICAO standards), flags what would get the photo rejected, and lays copies out on a 6 x 4, 7 x 5 or A4 print with cut marks. Also batch compress and resize JPEG, PNG and WebP, or cut the subject out of a photo and save it with a transparent or solid-colour background |
-| [Developer Tools](src/app/tools/developer-tools/page.tsx) | Convert between JSON, CSV and YAML with nesting flattened to dot-notation columns and back; a live Markdown editor exporting to standalone HTML or PDF with themes; diff checker, case converter, whitespace cleaner and Base64 / URL / JWT encoding |
-
-No sign-up, no email wall, no file size caps, no paywalled features. Every tool is complete.
+No sign-up, no email wall, no paywalled features. Every tab is complete.
 
 ## Works with no internet
 
 Because every tool already runs in the browser, there is nothing left that needs a connection
 except the site itself. So your browser keeps a copy of it: visit once, and after that the pages,
-styling and code load from your own machine rather than the network. About 7 MB.
+styling and code load from your own machine rather than the network. About 6 MB.
 
 How far that goes is up to the browser, not to us. Chrome and Edge offer a real install, and it
 then sits with your other apps. Some browsers offer only a home-screen shortcut, which opens the
@@ -46,9 +38,9 @@ site but is not an installed app &mdash; Brave does this deliberately, because a
 Android means fetching a package from Google. Others, Firefox on the desktop among them, offer
 nothing at all. On an iPhone it is Share, then Add to Home Screen.
 
-The models and qpdf are not part of that 7 MB &mdash; they are fetched the first time
-you use the tool that needs them, and kept from then on, so a tool you have used online once works
-offline afterwards and one you never have does not.
+qpdf is not part of that 6 MB &mdash; it is fetched the first time you put a password on a PDF or
+take one off, and kept from then on, so those two tabs work offline afterwards only if you have
+used one of them online once.
 
 When a new version is published your browser fetches it and offers a Reload. That matters: without
 it, a saved copy would keep people on an old version with no way to send them a fix.
@@ -93,10 +85,9 @@ fetched from a third-party CDN at runtime. The support button is a plain outboun
 the payment company hosts, rather than an embedded widget, so no payment code ever runs on a page
 that is handling your files.
 
-The only data stored at all is in your own browser: your light/dark theme preference, the Markdown
-editor's draft so a refresh does not lose your work, and a flag recording that you dismissed the
-donation message. All of it is in `localStorage`/`sessionStorage` on your device and none of it is
-ever transmitted.
+The only data stored at all is in your own browser: your light/dark theme preference, and a flag
+recording that you dismissed the donation message. Both are in `localStorage`/`sessionStorage` on
+your device and neither is ever transmitted.
 
 ## Tech stack
 
@@ -104,14 +95,9 @@ ever transmitted.
 - **TypeScript** in strict mode
 - **Tailwind CSS**, themed with CSS variables for light and dark modes
 - Processing libraries, all running client-side and loaded on demand:
-  [papaparse](https://www.papaparse.com/), [SheetJS](https://sheetjs.com/),
-  [js-yaml](https://github.com/nodeca/js-yaml),
-  [browser-image-compression](https://github.com/Donaldcwl/browser-image-compression),
   [pdf-lib](https://pdf-lib.js.org/), [pdf.js](https://mozilla.github.io/pdf.js/),
-  [JSZip](https://stuk.github.io/jszip/), [marked](https://marked.js.org/),
-  [highlight.js](https://highlightjs.org/), [DOMPurify](https://github.com/cure53/DOMPurify),
-  [jsdiff](https://github.com/kpdecker/jsdiff),
-  [onnxruntime-web](https://github.com/microsoft/onnxruntime)
+  [docx](https://docx.js.org/), [SheetJS](https://sheetjs.com/),
+  [papaparse](https://www.papaparse.com/), [JSZip](https://stuk.github.io/jszip/)
 
 Because the output is a static site with no serverless functions, hosting it costs nothing on
 Vercel, Cloudflare Pages, Netlify or GitHub Pages, and stays free regardless of traffic.
@@ -151,30 +137,20 @@ users supply. The vendor CDN serves the current, patched release.
 `scripts/copy-pdf-worker.mjs`, so it is served from this site's own origin instead of a CDN. That
 keeps the no-third-party-requests promise intact and lets the PDF tools work offline.
 
-### Models and qpdf
+### qpdf
 
-Two tools need files that are far too big to put in a JavaScript bundle: the models in
-`public/models/`, the browser runtime that runs them in `public/ort/`, and qpdf in
-`public/qpdf/`.
+One job needs a file too big to put in a JavaScript bundle: qpdf, in `public/qpdf/`.
 
 | File | Used by | Licence |
 | --- | --- | --- |
-| `modnet-*.onnx` | Cut-outs of people, and the top of the head for passport photos | Apache-2.0 |
-| `u2netp-*.onnx` | Cut-outs of anything that is not a person | Apache-2.0 |
-| `yunet-*.onnx` | Finding the face and the eyes, for passport photos | MIT |
 | `qpdf-*.wasm` | Putting a password on a PDF, or taking a known one off | Apache-2.0 |
 
-The ONNX runtime and qpdf are copied out of `node_modules` by `scripts/copy-onnx-runtime.mjs` and
-`scripts/copy-qpdf.mjs`, exactly as the pdf.js worker is, and are not committed. The models **are**
-committed, because they come from other people's servers rather than from npm, and a build should
-not break the day one of those servers goes away. `scripts/fetch-models.mjs` fetches them once and
-checks the byte count and SHA-256 of each; `scripts/copy-qpdf.mjs` checks qpdf's the same way. See
+It is copied out of `node_modules` by `scripts/copy-qpdf.mjs`, exactly as the pdf.js worker is,
+and is not committed. The script checks its byte count and SHA-256. See
 [THIRD-PARTY-LICENCES.md](THIRD-PARTY-LICENCES.md).
 
-None of it is fetched when the site loads, and the downloads are shared: `src/lib/assets.ts` holds
-one Cache Storage entry per file, so a visitor who has already cut a person out of a photo pays
-only for the 232 KB face detector when they make a passport photo, and qpdf is fetched only by
-someone who actually protects or unlocks a PDF.
+It is not fetched when the site loads. `src/lib/assets.ts` keeps it in Cache Storage, so it is
+downloaded only by someone who actually protects or unlocks a PDF, and only once.
 
 ## Deploying
 

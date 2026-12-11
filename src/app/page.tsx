@@ -1,11 +1,8 @@
 import Link from 'next/link';
 import {
   ArrowRight,
-  Code2,
   FileStack,
   Github,
-  ImageDown,
-  Table2,
   WifiOff,
   Zap,
   UserX,
@@ -13,25 +10,13 @@ import {
 } from 'lucide-react';
 import { site, tools } from '@/config';
 
-const icons: Record<string, LucideIcon> = {
-  Table2,
-  ImageDown,
-  FileStack,
-  Code2,
-};
-
-
-const COUNT_WORDS = ['no', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
-
-function spellCount(n: number): string {
-  return COUNT_WORDS[n] ?? String(n);
-}
+const icons: Record<string, LucideIcon> = { FileStack };
 
 const promises = [
   {
     icon: WifiOff,
     title: 'Your files never leave',
-    body: 'Your browser does the work, so there is nowhere to upload to. Visit once and you can install it, then every tool you have used keeps working with the Wi-Fi off.',
+    body: 'Your browser does the work, so there is nowhere to upload to. Visit once and you can install it, then every tab you have used keeps working with the Wi-Fi off.',
   },
   {
     icon: UserX,
@@ -66,8 +51,8 @@ export default function HomePage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-              Join PDFs and put the pages in order. Shrink one to fit an upload limit, or lock it
-              with a password. Tidy a messy spreadsheet. All free.
+              Join PDFs and put the pages in order. Shrink one to fit an upload limit, lock it
+              with a password, or swap between PDF, Word and Excel. All free.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -96,17 +81,17 @@ export default function HomePage() {
         <div className="flex items-end justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold tracking-tight text-ink">
-              {spellCount(tools.length)} tools, no catch
+              Fourteen jobs, one tool, no catch
             </h2>
             <p className="mt-1.5 text-sm text-muted">
-              Each one does a single job properly — no limits, no sign-up, nothing uploaded.
+              Each tab does a single job properly — no limits, no sign-up, nothing uploaded.
             </p>
           </div>
         </div>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {tools.map((tool) => {
-            const Icon = icons[tool.icon] ?? Table2;
+            const Icon = icons[tool.icon] ?? FileStack;
             return (
               <li key={tool.id}>
                 <Link

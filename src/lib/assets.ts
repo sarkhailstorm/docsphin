@@ -1,4 +1,4 @@
-export type AssetId = 'engine' | 'modnet' | 'u2netp' | 'yunet' | 'qpdf';
+export type AssetId = 'qpdf';
 
 // Message is already fit to show the user
 export class DownloadError extends Error {
@@ -25,16 +25,9 @@ export interface Asset {
 
 // prune() deletes any cached copy not listed here
 export const ASSETS: Record<AssetId, Asset> = {
-  engine: { url: '/ort/ort-wasm-simd-threaded.wasm', bytes: 14_239_897 },
-  modnet: { url: '/models/modnet-7bad6522.onnx', bytes: 6_627_048 },
-  u2netp: { url: '/models/u2netp-309c8469.onnx', bytes: 4_574_861 },
-  yunet: { url: '/models/yunet-8f2383e4.onnx', bytes: 232_589 },
   // Kept in step with scripts/copy-qpdf.mjs, which checks the hash in the name
   qpdf: { url: '/qpdf/qpdf-cbd81a24.wasm', bytes: 1_274_647 },
 };
-
-// The engine can also load the ordinary way, so failing to fetch it here is survivable
-const OPTIONAL: ReadonlySet<AssetId> = new Set<AssetId>(['engine']);
 
 export type LoadedAssets = Partial<Record<AssetId, Uint8Array>>;
 
@@ -163,13 +156,6 @@ async function download(
   return bytes;
 }
 
-export async function areAssetsReady(ids: readonly AssetId[]): Promise<boolean> {
-  const cache = await openCache();
-  if (!cache) return false;
-  const present = await Promise.all(ids.map((id) => isStored(cache, ASSETS[id])));
-  return present.every(Boolean);
-}
-
 export async function bytesOutstanding(ids: readonly AssetId[]): Promise<number> {
   const cache = await openCache();
   let total = 0;
@@ -205,13 +191,9 @@ export async function loadAssets(
       loaded[id] = already;
       continue;
     }
-    try {
-      const bytes = await download(ASSETS[id], tick, signal);
-      await store(cache, ASSETS[id], bytes);
-      loaded[id] = bytes;
-    } catch (err) {
-      if (signal?.aborted || !OPTIONAL.has(id)) throw err;
-    }
+    const bytes = await download(ASSETS[id], tick, signal);
+    await store(cache, ASSETS[id], bytes);
+    loaded[id] = bytes;
   }
 
   void prune(cache);
