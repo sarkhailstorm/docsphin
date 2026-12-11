@@ -111,6 +111,27 @@ function shellUrl(url) {
   return path;
 }
 
+// Installed as an app, a page that answers anything but 200 counts as the app
+// crashing rather than as a page that did not load. Only whole-page navigations
+// are rewritten; a script or an image keeps whatever status it really had.
+function asOk(response) {
+  return new Response(response.body, {
+    status: 200,
+    statusText: 'OK',
+    headers: response.headers,
+  });
+}
+
+const OFFLINE_PAGE =
+  '<!doctype html><meta charset="utf-8">' +
+  '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+  '<title>No connection</title>' +
+  '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;' +
+  'font:16px/1.6 system-ui,sans-serif;background:#0c0c0e;color:#f4f4f5;padding:24px}' +
+  'p{color:#a1a1aa;margin:.5rem 0 0}</style>' +
+  '<div><strong>No connection</strong><p>This page was not saved for offline use. ' +
+  'Reconnect and try again.</p></div>';
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -118,26 +139,35 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  const navigating = request.mode === 'navigate';
+
   event.respondWith(
     (async () => {
       // No cache name, so this also finds whatever assets.ts stored. That is
-      // what keeps the models and wasm from being downloaded a second time.
+      // what keeps qpdf from being downloaded a second time.
       const hit = await caches.match(request, { ignoreSearch: true });
       if (hit) return hit;
 
-      if (request.mode === 'navigate') {
+      if (navigating) {
         const shell = await caches.match(shellUrl(url), { ignoreSearch: true });
         if (shell) return shell;
       }
 
       try {
-        return await fetch(request);
+        const response = await fetch(request);
+        // The 404 page is worth showing; its status is not worth forwarding
+        if (navigating && !response.ok) return asOk(response);
+        return response;
       } catch {
-        if (request.mode === 'navigate') {
+        if (navigating) {
           const home = await caches.match('/', { ignoreSearch: true });
           if (home) return home;
+          return new Response(OFFLINE_PAGE, {
+            status: 200,
+            headers: { 'content-type': 'text/html; charset=utf-8' },
+          });
         }
-        return new Response('Offline', { status: 503, statusText: 'Offline' });
+        return new Response('', { status: 503, statusText: 'Offline' });
       }
     })(),
   );
