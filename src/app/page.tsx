@@ -26,7 +26,7 @@ const promises = [
   {
     icon: Zap,
     title: 'No waiting around',
-    body: 'Nothing is queued or uploaded, so there is nothing to wait for. No size limits, no daily caps.',
+    body: 'Nothing is queued or uploaded, so there is nothing to wait for. No daily caps and no upload queue — the only limit is your own device.',
   },
 ];
 
@@ -84,7 +84,7 @@ export default function HomePage() {
               Fourteen jobs, one tool, no catch
             </h2>
             <p className="mt-1.5 text-sm text-muted">
-              Each tab does a single job properly — no limits, no sign-up, nothing uploaded.
+              Each tab does a single job properly — no sign-up, no paid tier, nothing uploaded.
             </p>
           </div>
         </div>

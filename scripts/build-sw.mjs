@@ -17,6 +17,8 @@ const SKIP = [
   /^\/models\//,
   /\.wasm$/,
   /^\/sw\.js$/,
+  // Only ever fetched by link-preview scrapers, never shown on the site itself
+  /^\/og\.png$/,
   /^\/404(\.html|\/)?$/,
 ];
 
